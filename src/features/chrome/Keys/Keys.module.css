@@ -1,0 +1,63 @@
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--scrim);
+  cursor: default;
+}
+
+.card {
+  position: relative;
+  width: min(420px, 100%);
+  padding: 22px 24px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  animation: pop 0.3s var(--ease) both;
+}
+
+.cmd {
+  color: var(--mute);
+  margin-bottom: 14px;
+}
+
+.list > div {
+  display: grid;
+  grid-template-columns: 108px 1fr;
+  align-items: center;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.list dd {
+  color: var(--fg-2);
+}
+
+.close {
+  margin-top: 18px;
+  padding: 8px 14px;
+  border-radius: 5px;
+  background: var(--fg);
+  color: var(--bg);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

@@ -1,0 +1,132 @@
+.wrap {
+  margin-top: 36px;
+  animation: rise 0.9s 0.24s var(--ease) both;
+}
+
+.placeholder {
+  margin-top: 36px;
+  height: 152px;
+  border-radius: 6px;
+  background: var(--cell-empty);
+  opacity: 0.5;
+}
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--mute);
+}
+
+.caption b {
+  color: var(--fg);
+  font-weight: 700;
+}
+
+.legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-left: 8px;
+  background: var(--c);
+}
+
+.scroller {
+  margin-top: 14px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: thin;
+}
+
+.months,
+.grid {
+  --cell: 11px;
+  --gap: 3px;
+  display: grid;
+  grid-template-columns: repeat(var(--weeks), var(--cell));
+  column-gap: var(--gap);
+  width: max-content;
+}
+
+.months {
+  height: 18px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--mute);
+}
+
+.months span {
+  white-space: nowrap;
+}
+
+.grid {
+  grid-template-rows: repeat(7, var(--cell));
+  grid-auto-flow: column;
+  row-gap: var(--gap);
+}
+
+.cell {
+  width: var(--cell);
+  height: var(--cell);
+  border-radius: 2px;
+  background: var(--cell-empty);
+}
+
+.cell[data-future] {
+  background: transparent;
+  outline: 1px dashed var(--line);
+  outline-offset: -1px;
+}
+
+button.cell {
+  background: var(--c);
+  transition: transform 0.15s var(--ease), box-shadow 0.15s;
+}
+
+button.cell:hover,
+button.cell[data-active] {
+  transform: scale(1.35);
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--c);
+}
+
+[data-branch='english'] {
+  --c: var(--lane-english);
+}
+[data-branch='hindi'] {
+  --c: var(--lane-hindi);
+}
+[data-branch='canvas'] {
+  --c: var(--lane-canvas);
+}
+
+.foot {
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--mute);
+  opacity: 0.8;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@media (min-width: 1500px) {
+  .months,
+  .grid {
+    --cell: 12px;
+  }
+}

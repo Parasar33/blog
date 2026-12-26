@@ -1,54 +1,70 @@
 name: Deploy to GitHub Pages
 
+# Secrets (Settings -> Secrets and variables -> Actions):
+#   ADMIN_PASSWORD      the admin login. Only its SHA-256 ships, so make it long and random.
+#   GH_TOKEN            fine-grained token: only Parasar33/blog, Contents read and write.
+#                       It ships encrypted with ADMIN_PASSWORD (AES-256-GCM), never in plain text.
+#   VITE_WEB3FORMS_KEY  (optional) Web3Forms access key for the private notes form.
+
 on:
   push:
     branches:
-      - main  # Trigger on push to main branch
-  workflow_dispatch:  # Allow manual trigger
+      - main
+    # Admin commits only touch content/ and images/. The site reads those live from the repo,
+    # so they don't need a rebuild.
+    paths-ignore:
+      - 'content/**'
+      - 'images/**'
+  workflow_dispatch:
 
 permissions:
   contents: read
   pages: write
   id-token: write
 
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
 jobs:
-  deploy:
+  build-and-deploy:
+    name: Build and Deploy
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-      
+        with:
+          fetch-depth: 1
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
-      
-      - name: Calculate password hash
-        id: hash
-        run: |
-          PASSWORD_HASH=$(echo -n "${{ secrets.ADMIN_PASSWORD }}" | openssl dgst -sha256 | awk '{print $2}')
-          echo "password_hash=$PASSWORD_HASH" >> $GITHUB_OUTPUT
-      
-      - name: Replace placeholders in admin.js
-        run: |
-          sed -i "s/__GITHUB_TOKEN__/${{ secrets.GH_TOKEN }}/g" admin.js
-          sed -i "s/__GITHUB_USERNAME__/${{ secrets.GH_USERNAME }}/g" admin.js
-          sed -i "s/__REPO_NAME__/${{ secrets.GH_REPO_NAME }}/g" admin.js
-          sed -i "s/__BRANCH__/${{ secrets.GH_BRANCH }}/g" admin.js
-          sed -i "s/__ADMIN_PASSWORD_HASH__/${{ steps.hash.outputs.password_hash }}/g" admin.js
-      
+          node-version: '20'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build with Vite
+        run: npm run build
+        env:
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          VITE_WEB3FORMS_KEY: ${{ secrets.VITE_WEB3FORMS_KEY }}
+
       - name: Setup Pages
         uses: actions/configure-pages@v4
-      
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
-      
+          path: dist
+          retention-days: 1
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

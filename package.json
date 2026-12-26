@@ -1,21 +1,19 @@
 {
-  "name": "rishav-art-gallery",
-  "version": "2.0.0",
-  "description": "Personal art gallery with admin panel",
+  "name": "rishav-verses",
+  "private": true,
+  "version": "3.0.0",
+  "type": "module",
   "scripts": {
-    "setup": "node setup-local.js",
-    "dev": "node setup-local.js && echo Open admin-local.html in your browser"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
   },
-  "keywords": [
-    "gallery",
-    "art",
-    "portfolio",
-    "admin-panel"
-  ],
-  "author": "Rishav Parasar",
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/Parasar33/blog.git"
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.0"
   }
 }

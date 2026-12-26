@@ -1,0 +1,211 @@
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: var(--bar-h);
+  display: flex;
+  align-items: stretch;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.bar > * {
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  border-right: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.brand {
+  gap: 1px;
+  padding-left: var(--gutter);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--add);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--add) 22%, transparent);
+}
+
+.user {
+  color: var(--add);
+}
+
+.at {
+  color: var(--mute);
+  font-weight: 400;
+}
+
+.host {
+  color: var(--lane-english);
+}
+
+.cmd {
+  flex: 1;
+  min-width: 0;
+  gap: 0;
+  overflow: hidden;
+  cursor: text;
+  color: var(--mute);
+}
+
+.ref {
+  color: var(--hash);
+  margin-right: 10px;
+}
+
+.sigil {
+  color: var(--fg);
+  margin-right: 10px;
+}
+
+.git {
+  color: var(--fg-2);
+}
+
+.flag {
+  color: var(--mute);
+}
+
+.short {
+  display: none;
+}
+
+.input {
+  min-width: 6ch;
+  max-width: 34ch;
+  padding: 0;
+  font-family: var(--mono);
+  font-size: inherit;
+  color: var(--fg);
+  caret-color: var(--hash);
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--mute);
+  opacity: 0.55;
+}
+
+.cmd:focus-within {
+  background: var(--sel);
+}
+
+.hint {
+  margin-left: 12px;
+}
+
+.clear {
+  margin-left: 10px;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  color: var(--mute);
+  font-size: 15px;
+}
+
+.clear:hover {
+  color: var(--fg);
+  background: var(--raise);
+}
+
+.count {
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+
+.theme {
+  gap: 10px;
+}
+
+.switch {
+  display: inline-flex;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.switch span {
+  padding: 3px 7px;
+  color: var(--mute);
+  transition: color 0.2s, background 0.2s;
+}
+
+.switch[data-theme='light'] span:first-child,
+.switch[data-theme='dark'] span:last-child {
+  background: var(--fg);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+.theme:hover .switch {
+  border-color: var(--fg-2);
+}
+
+.out {
+  gap: 6px;
+  padding-right: var(--gutter);
+  border-right: 0;
+  color: var(--fg);
+}
+
+.out:hover {
+  background: var(--raise);
+}
+
+@media (max-width: 900px) {
+  .flag,
+  .count {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .bar > * {
+    padding: 0 10px;
+  }
+  .brand {
+    padding-left: 14px;
+  }
+  .at,
+  .host,
+  .hint,
+  .ref {
+    display: none;
+  }
+  .long {
+    display: none;
+  }
+  .short {
+    display: inline;
+  }
+  .input {
+    min-width: 4ch;
+  }
+  /* portfolio stays reachable from the repo path and the footer remotes */
+  .out {
+    display: none;
+  }
+  .theme {
+    padding-right: 14px;
+    border-right: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .switch span {
+    padding: 3px 5px;
+  }
+}

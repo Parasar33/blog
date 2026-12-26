@@ -1,0 +1,184 @@
+.compose {
+  min-width: 0;
+}
+
+.head {
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.cmd {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--fg-2);
+}
+
+.hint {
+  margin-top: 4px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--mute);
+}
+
+.form {
+  display: grid;
+  grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.drop {
+  position: sticky;
+  top: calc(var(--bar-h) + 20px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.pick {
+  aspect-ratio: 3 / 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 10px;
+  color: var(--fg-2);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  text-align: center;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.pick small {
+  color: var(--mute);
+  font-size: 11px;
+}
+
+.plus {
+  font-size: 34px;
+  line-height: 1;
+  color: var(--add);
+}
+
+.pick:hover,
+.drop[data-drag] .pick {
+  border-color: var(--add);
+  background: color-mix(in srgb, var(--add) 6%, transparent);
+}
+
+.drop[data-invalid] .pick {
+  border-color: var(--del);
+}
+
+.preview {
+  max-height: 60vh;
+  overflow-y: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--bg-2);
+}
+
+.preview img {
+  width: 100%;
+  height: auto;
+}
+
+.drop[data-drag] .preview {
+  outline: 2px solid var(--add);
+}
+
+.meta {
+  color: var(--fg-2);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.add {
+  color: var(--add);
+  font-weight: 700;
+}
+
+.swap {
+  align-self: flex-start;
+  padding: 5px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--fg-2);
+}
+
+.swap:hover {
+  color: var(--fg);
+}
+
+.err {
+  color: var(--del);
+  font-size: 11.5px;
+}
+
+.side {
+  min-width: 0;
+}
+
+.commit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 24px;
+  padding: 14px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--bg-2);
+}
+
+.msg {
+  min-width: 0;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+
+.push {
+  padding: 10px 18px;
+  border-radius: 6px;
+  background: var(--fg);
+  color: var(--bg);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  transition: transform 0.2s var(--ease), opacity 0.2s;
+}
+
+.push:not(:disabled):hover {
+  transform: translateX(2px);
+}
+
+.push:disabled {
+  opacity: 0.4;
+  cursor: progress;
+}
+
+@media (max-width: 760px) {
+  .form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .drop {
+    position: static;
+  }
+  .pick {
+    aspect-ratio: auto;
+    min-height: 180px;
+  }
+}

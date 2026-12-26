@@ -1,0 +1,107 @@
+.detail {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--fg-2);
+}
+
+.head > div {
+  display: flex;
+  gap: 8px;
+  line-height: 1.75;
+}
+
+.head dt {
+  width: 7ch;
+  flex: none;
+  color: var(--mute);
+}
+
+.head dd {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sha {
+  color: var(--hash);
+}
+
+.branch {
+  color: var(--c);
+}
+
+.tags {
+  color: var(--hash);
+}
+
+[data-branch='english'] {
+  --c: var(--lane-english);
+}
+[data-branch='hindi'] {
+  --c: var(--lane-hindi);
+}
+[data-branch='canvas'] {
+  --c: var(--lane-canvas);
+}
+
+/* git indents the message by four spaces; so do we */
+.message {
+  margin: 16px 0 14px;
+  padding-left: 4ch;
+  border-left: 1px solid var(--line-strong);
+}
+
+.title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+
+.title:lang(hi) {
+  font-family: var(--deva);
+  font-size: 27px;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+.detail[data-size='view'] .title {
+  font-size: clamp(34px, 3.4vw, 46px);
+}
+
+.detail[data-size='view'] .title:lang(hi) {
+  font-size: clamp(28px, 2.8vw, 38px);
+}
+
+.body {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--fg-2);
+}
+
+.body:lang(hi) {
+  font-family: var(--deva);
+  font-size: 15px;
+}
+
+.stat {
+  font-size: 12px;
+  color: var(--fg-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.plus {
+  color: var(--add);
+  font-weight: 700;
+}
+
+.medium {
+  color: var(--mute);
+}

@@ -1,0 +1,116 @@
+.form,
+.done {
+  font-family: var(--mono);
+  font-size: 12.5px;
+}
+
+.cmd {
+  color: var(--mute);
+  margin-bottom: 10px;
+}
+
+.arg {
+  color: var(--hash);
+}
+
+.field {
+  display: grid;
+  grid-template-columns: 5ch 1fr;
+  gap: 10px;
+  align-items: start;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.field > span {
+  padding-top: 2px;
+  color: var(--mute);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  min-width: 0;
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.35;
+  color: var(--fg);
+  outline: none;
+  resize: vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--mute);
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.field:focus-within {
+  border-bottom-color: var(--hash);
+}
+
+.trap {
+  position: absolute;
+  left: -9999px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.push {
+  padding: 9px 16px;
+  border-radius: 5px;
+  background: var(--fg);
+  color: var(--bg);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  transition: opacity 0.2s, transform 0.2s var(--ease);
+}
+
+.push:not(:disabled):hover {
+  transform: translateX(2px);
+}
+
+.push:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.priv {
+  font-size: 11px;
+  color: var(--mute);
+}
+
+.error {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--del);
+}
+
+.ok {
+  color: var(--add);
+  font-weight: 700;
+}
+
+.sub {
+  margin-top: 6px;
+  font-family: var(--serif);
+  font-size: 18px;
+  font-style: italic;
+  color: var(--fg-2);
+}
+
+.again {
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--fg-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

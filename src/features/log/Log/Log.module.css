@@ -1,0 +1,135 @@
+.log {
+  padding-top: 18px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 32px;
+  padding-bottom: 10px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  border-bottom: 1px solid var(--line);
+}
+
+.cmd {
+  color: var(--mute);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.arg {
+  color: var(--hash);
+}
+
+.reset {
+  flex: none;
+  padding: 4px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--fg-2);
+}
+
+.reset:hover {
+  color: var(--fg);
+  border-color: var(--fg-2);
+}
+
+.rows {
+  list-style: none;
+}
+
+.empty {
+  padding: 56px 0 40px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--fg-2);
+}
+
+.fatal {
+  color: var(--del);
+  font-weight: 700;
+}
+
+.hint {
+  margin-top: 8px;
+  color: var(--mute);
+  font-size: 12px;
+}
+
+.emptyBtn {
+  margin-top: 22px;
+  padding: 8px 14px;
+  border-radius: 5px;
+  background: var(--fg);
+  color: var(--bg);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.end {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 26px 0 0 6px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 19px;
+  color: var(--mute);
+}
+
+.endDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid var(--mute);
+}
+
+.fetch {
+  padding: 22px 0;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 2;
+  color: var(--fg-2);
+}
+
+.bar {
+  display: inline-block;
+  width: 160px;
+  height: 8px;
+  margin: 0 6px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--add) 0 0) 0 0 / 30% 100% no-repeat, var(--cell-empty);
+  animation: recv 1.4s var(--ease) infinite;
+  vertical-align: 0;
+}
+
+.cursor {
+  display: inline-block;
+  width: 8px;
+  height: 15px;
+  background: var(--fg);
+  vertical-align: -3px;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes recv {
+  from {
+    background-size: 0% 100%, auto;
+  }
+  to {
+    background-size: 100% 100%, auto;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}

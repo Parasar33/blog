@@ -1,0 +1,140 @@
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: var(--bar-h);
+  display: flex;
+  align-items: stretch;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.bar > * {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  border-right: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.brand {
+  gap: 1px;
+  padding-left: var(--gutter);
+  font-weight: 700;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--add);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--add) 22%, transparent);
+}
+
+.user {
+  color: var(--add);
+}
+
+.at {
+  color: var(--mute);
+  font-weight: 400;
+}
+
+.host {
+  color: var(--lane-english);
+}
+
+.cmd {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--fg-2);
+}
+
+.ref {
+  color: var(--hash);
+}
+
+.cell {
+  color: var(--fg-2);
+}
+
+.cell:hover {
+  color: var(--fg);
+  background: var(--raise);
+}
+
+.switch {
+  display: inline-flex;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.switch span {
+  padding: 3px 7px;
+  color: var(--mute);
+}
+
+.switch[data-theme='light'] span:first-child,
+.switch[data-theme='dark'] span:last-child {
+  background: var(--fg);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+.out {
+  padding-right: var(--gutter);
+  border-right: 0;
+}
+
+.avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+}
+
+.warn {
+  max-width: 1480px;
+  margin: 16px auto 0;
+  padding: 10px var(--gutter);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--hash);
+}
+
+@media (max-width: 760px) {
+  .cmd,
+  .at,
+  .host,
+  .long,
+  .avatar {
+    display: none;
+  }
+  .brand {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .bar > * {
+    padding: 0 10px;
+  }
+  .brand {
+    padding-left: 14px;
+  }
+  .out {
+    padding-right: 14px;
+  }
+}
+
+@media (max-width: 380px) {
+  .switch span {
+    padding: 3px 5px;
+  }
+}
